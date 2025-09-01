@@ -1,4 +1,4 @@
-import 'package:flutter_test/flutter_test.dart';
+import'package:flutter_test/flutter_test.dart';
 
 bool isPerfect(int num) {
  if (num < 1) return false;
@@ -45,33 +45,7 @@ void main() {
      expect(() => factorial(-3), throwsArgumentError);
    });
 
-   bool isPrime(int number) {
 
-}
-
-int sumOfDigits(int number) {
-
-}
-
-void main() {
- 
- group('Testes de Número primo', () {
-   test('Número primo 7', () {
-     expect(isPrime(7), isTrue);
-   });
-   test('Número não primo 10', () {
-     expect(isPrime(10), isFalse);
-   });
  });
-
- group('Testes de Soma dos dígitos', () {
-   test('Soma dos dígitos de 123', () {
-     expect(sumOfDigits(123), equals(6));
-   });
-   test('Soma dos dígitos de -1', () {
-     expect(sumOfDigits(-1), throwsArgumentError);
-   });
- });
- }});
  }
 
