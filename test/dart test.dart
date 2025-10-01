@@ -1,51 +1,53 @@
-import'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-bool isPerfect(int num) {
- if (num < 1) return false;
- int sum = 0;
- for (int i = 1; i <= num ~/ 2; i++) {
-   if (num % i == 0) {
-     sum += i;
-   }
- }
- return sum == num;
-}
-
-int factorial(int n) {
- if (n < 0) throw ArgumentError('Número deve ser não negativo.');
- int result = 1;
- int i = n;
- while (i > 1) {
-   result *= i;
-   i--;
- }
- return result;
-}
+List<int> numeros = [1, 2, 3];
 
 void main() {
- group('Testes de Número perfeito', () {
-   test('Número perfeito 6', () {
-     expect(isPerfect(6), isTrue);
-   });
-
-   test('Número negativo não deve ser perfeito', () {
-     expect(isPerfect(-6), isFalse);
-   });
+ test('Adicionar elemento', () {
+   numeros.add(4);
+   expect(numeros.contains(4), isTrue);
  });
-
- group('Testes de Fatorial', () {
-   test('Fatorial de 5', () {
-     expect(factorial(5), equals(120));
-   });
-   test('Fatorial de número negativo deve lançar erro', () {
-     expect(() => factorial(-3), throwsArgumentError);
-   });
-
-   test('Fatorial de número negativo deve lançar erro', () {
-     expect(() => factorial(-3), throwsArgumentError);
-   });
-
-
+ test('Adicionar outra lista', () {
+   numeros.addAll([5, 6]);
+   expect(numeros.contains(5), isTrue);
+   expect(numeros.contains(6), isTrue);
  });
- }
-
+ test('Adicionar na posição', () {
+   numeros.insert(0, 0);
+   expect(numeros.indexOf(0), 0);
+ });
+ test('Remover elemento', () {
+   numeros.remove(2);
+   expect(numeros.contains(2), isFalse);
+ });
+ test('Remover na posição', () {
+   numeros.removeAt(0);
+   expect(numeros.contains(0), isFalse);
+ });
+ test('Testar tamanho', () {
+   expect(numeros.length, 5);
+ });
+ test('Testar vazio e não vazio', () {
+   expect(numeros.isEmpty, isFalse);
+   expect(numeros.isNotEmpty, isTrue);
+ });
+ test('Testar ordenação', () {
+   expect(numeros.reversed.toList(), [6, 5, 4, 3, 1]);
+   expect(numeros, [1, 3, 4, 5, 6]);
+   numeros = numeros.reversed.toList();
+   expect(numeros, [6, 5, 4, 3, 1]);
+   numeros.sort();
+   expect(numeros, [1, 3, 4, 5, 6]);
+ });
+ test('Testar percorrer lista', () {
+   int soma = 0;
+   for (int numero in numeros) {
+     soma += numero;
+   }
+   expect(soma, 19);
+   numeros = numeros.map((numero) => numero * 2).toList();
+   expect(numeros, [2, 6, 8, 10, 12]);
+   numeros = numeros.where((numero) => numero % 3 == 0).toList();
+   expect(numeros, [6, 12]);
+ });
+}
